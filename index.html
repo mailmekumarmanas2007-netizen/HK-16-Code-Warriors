@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroIntel - Agricultural Intelligence Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="glass">
+        <a href="/" class="nav-brand">
+            <i class="fa-solid fa-leaf"></i> AgroIntel
+        </a>
+        <div class="nav-links">
+            <a href="#features" class="nav-link">Features</a>
+            <a href="/login" class="nav-link">Login</a>
+            <a href="/register" class="btn btn-primary">Get Started</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Intelligence for the Modern Farmer</h1>
+        <p>Predict spoilage, forecast market prices, and regenerate your soil with our AI-powered decision support platform. Know what to grow, when to store, and when to sell.</p>
+        <div style="display: flex; gap: 1rem; justify-content: center;">
+            <a href="/register" class="btn btn-primary" style="font-size: 1.1rem; padding: 0.8rem 2rem;">Start Free Trial</a>
+        </div>
+    </section>
+
+    <section id="features" class="features glass" style="margin: 0 2rem; border-radius: 16px;">
+        <div class="feature-card glass">
+            <i class="fa-solid fa-temperature-empty feature-icon"></i>
+            <h3>Spoilage Prediction</h3>
+            <p>Know exactly how long your harvest will last based on climate, crop type, and storage conditions.</p>
+        </div>
+        <div class="feature-card glass">
+            <i class="fa-solid fa-chart-line feature-icon"></i>
+            <h3>Price Forecasting</h3>
+            <p>Predict market trends 30 days out so you can sell at the absolute best price.</p>
+        </div>
+        <div class="feature-card glass">
+            <i class="fa-solid fa-seedling feature-icon"></i>
+            <h3>Crop & Soil Planning</h3>
+            <p>Rotate crops intelligently to naturally regenerate nitrogen, phosphorus, and organic matter.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 AgroIntel. Empowering Agriculture with AI.</p>
+    </footer>
+
+</body>
+</html>

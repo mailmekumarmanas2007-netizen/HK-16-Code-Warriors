@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroIntel - Register</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        /* Two column layout for registration */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .auth-card {
+            max-width: 600px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="glass">
+        <a href="/" class="nav-brand">
+            <i class="fa-solid fa-leaf"></i> AgroIntel
+        </a>
+    </nav>
+
+    <div class="auth-container">
+        <div class="auth-card glass">
+            <h2>Create Your Account</h2>
+            <div id="registerError" class="error-message"></div>
+
+            <form id="registerForm">
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" required placeholder="+91XXXXXXXXXX"
+                            value="+91">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-control" required placeholder="••••••••"
+                            minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm_password">Confirm Password</label>
+                        <input type="password" id="confirm_password" class="form-control" required
+                            placeholder="••••••••" minlength="6">
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <div class="form-group span-2">
+                        <label for="location">Location (India only)</label>
+                        <input type="text" id="location" class="form-control" placeholder="E.g., Maharashtra, India">
+                    </div>
+                    <div class="form-group">
+                        <label for="soil_type">Primary Soil Type</label>
+                        <select id="soil_type" class="form-control">
+                            <option value="">Select Soil Type</option>
+                            <option value="Loamy">Loamy</option>
+                            <option value="Clay">Clay</option>
+                            <option value="Sandy">Sandy</option>
+                            <option value="Silt">Silt</option>
+                            <option value="Peaty">Peaty</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Role</label>
+                    <select id="role" class="form-control">
+                        <option value="farmer">Farmer</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;"
+                    id="registerBtn">Create Account</button>
+            </form>
+
+            <div class="auth-links">
+                Already have an account? <a href="/login">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', handleRegister);
+    </script>
+</body>
+
+</html>

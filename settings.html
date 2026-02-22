@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroIntel - Settings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <!-- Chart.js -->
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+    <script>
+        // Immediately redirect if no token is found, before rendering layout
+        const token = localStorage.getItem('agrointel_token');
+        if (!token) {
+            window.location.href = '/login';
+        }
+    </script>
+</head>
+
+<body class="dashboard-body">
+
+    <!-- Sidebar -->
+    <aside class="sidebar glass">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-leaf"></i> <span>AgroIntel</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/dashboard"><i class="fa-solid fa-chart-pie"></i> Overview</a></li>
+            <li><a href="/spoilage-dashboard"><i class="fa-solid fa-temperature-half"></i> Spoilage ML</a></li>
+            <li><a href="/price-forecast-dashboard"><i class="fa-solid fa-money-bill-trend-up"></i> Price Forecast</a>
+            </li>
+            <li><a href="/soil-health-dashboard"><i class="fa-solid fa-seedling"></i> Soil Health</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="btn btn-outline" style="width:100%;" onclick="handleLogout()"><i
+                    class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar glass">
+            <div>
+                <h2 style="margin: 0; color: var(--primary-color);">Account Settings</h2>
+                <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;" id="userLocation">Loading location...
+                </p>
+            </div>
+            <div class="user-profile-group" style="display: flex; align-items: center; gap: 1.5rem;">
+                <div class="theme-toggle" onclick="toggleTheme()"
+                    style="cursor: pointer; font-size: 1.2rem; color: var(--text-muted);" title="Toggle Day/Night Mode">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </div>
+                <!-- User Profile -->
+                <a href="/settings" class="user-profile"
+                    style="text-decoration: none; display: flex; align-items: center; gap: 0.5rem; cursor: pointer;"
+                    title="Settings">
+                    <img id="userProfilePic" src="" alt="Profile"
+                        style="display: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-color);">
+                    <i id="userProfileIcon" class="fa-solid fa-user-circle"
+                        style="font-size: 2rem; color: var(--primary-color);"></i>
+                </a>
+            </div>
+        </header>
+
+        <div class="dashboard-card glass" style="max-width: 600px; margin: 0 auto;">
+            <h3 style="margin-bottom: 2rem;">Update Profile</h3>
+
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <!-- Profile Image Preview -->
+                <div style="position: relative; display: inline-block;">
+                    <img id="settingsPicPreview" src="" alt="Preview"
+                        style="display: none; width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary-color); margin-bottom: 1rem;">
+                    <i id="settingsIconPreview" class="fa-solid fa-user-circle"
+                        style="font-size: 120px; color: var(--primary-color); margin-bottom: 1rem;"></i>
+                </div>
+            </div>
+
+            <form id="settingsForm">
+                <div class="form-group">
+                    <label for="set-pic">Profile Picture</label>
+                    <input type="file" id="set-pic" class="form-control" accept="image/*">
+                </div>
+                <div class="form-group">
+                    <label for="set-name">Full Name</label>
+                    <input type="text" id="set-name" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="set-location">Location</label>
+                    <input type="text" id="set-location" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label for="set-soil">Soil Type</label>
+                    <select id="set-soil" class="form-control">
+                        <option value="Loamy">Loamy</option>
+                        <option value="Clay">Clay</option>
+                        <option value="Sandy">Sandy</option>
+                        <option value="Silt">Silt</option>
+                        <option value="Peaty">Peaty</option>
+                    </select>
+                </div>
+                <div id="settingsMessage" style="margin-bottom: 1rem; font-weight: bold;"></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;" id="saveBtn">Save Changes</button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Unified Dashboard JS controls layout features (theme, profile pic) -->
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <!-- Settings Form JS -->
+    <script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+</body>
+
+</html>

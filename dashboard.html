@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroIntel - Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+    <script>
+        // Immediately redirect if no token is found, before rendering layout
+        const token = localStorage.getItem('agrointel_token');
+        if (!token) {
+            window.location.href = '/login';
+        }
+    </script>
+</head>
+
+<body class="dashboard-body">
+
+    <!-- Sidebar -->
+    <aside class="sidebar glass">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-leaf"></i> <span>AgroIntel</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li class="active"><a href="/dashboard"><i class="fa-solid fa-chart-pie"></i> Overview</a></li>
+            <li><a href="/spoilage-dashboard"><i class="fa-solid fa-temperature-half"></i> Spoilage ML</a></li>
+            <li><a href="/price-forecast-dashboard"><i class="fa-solid fa-money-bill-trend-up"></i> Price Forecast</a>
+            </li>
+            <li><a href="/soil-health-dashboard"><i class="fa-solid fa-seedling"></i> Soil Health</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="btn btn-outline" style="width:100%;" onclick="handleLogout()"><i
+                    class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar glass">
+            <div>
+                <h2 style="margin: 0; color: var(--primary-color);">Welcome, <span id="userName">Farmer</span>!</h2>
+                <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;" id="userLocation">Loading location...
+                </p>
+            </div>
+            <div class="user-profile-group" style="display: flex; align-items: center; gap: 1.5rem;">
+                <!-- Theme Toggle Header Icon -->
+                <div class="theme-toggle" onclick="toggleTheme()"
+                    style="cursor: pointer; font-size: 1.2rem; color: var(--text-muted);" title="Toggle Day/Night Mode">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </div>
+                <!-- User Profile -->
+                <a href="/settings" class="user-profile"
+                    style="text-decoration: none; display: flex; align-items: center; gap: 0.5rem; cursor: pointer;"
+                    title="Settings">
+                    <img id="userProfilePic" src="" alt="Profile"
+                        style="display: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-color);">
+                    <i id="userProfileIcon" class="fa-solid fa-user-circle"
+                        style="font-size: 2rem; color: var(--primary-color);"></i>
+                </a>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+
+            <!-- Overall Risk Score -->
+            <div class="dashboard-card glass">
+                <h3>Financial Risk Index</h3>
+                <div class="gauge-container" style="position: relative; height: 200px; width: 100%;">
+                    <canvas id="riskGaugeChart"></canvas>
+                </div>
+                <p id="riskScoreText" style="text-align: center; font-weight: bold; margin-top: 10px;"></p>
+            </div>
+
+            <!-- Price Forecast -->
+            <div class="dashboard-card glass span-2">
+                <h3>30-Day Price Forecast</h3>
+                <div style="position: relative; height: 250px; width: 100%;">
+                    <canvas id="priceForecastChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Active Batches & Spoilage -->
+            <div class="dashboard-card glass span-2">
+                <h3>Active Harvest Batches & Spoilage Risk</h3>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Crop</th>
+                                <th>Storage Temp</th>
+                                <th>Humidity</th>
+                                <th>Days Stored</th>
+                                <th>Spoilage Risk</th>
+                            </tr>
+                        </thead>
+                        <tbody id="batchesTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Soil Health -->
+            <div class="dashboard-card glass">
+                <h3>Soil Breakdown</h3>
+                <div style="position: relative; height: 200px; width: 100%;">
+                    <canvas id="soilHealthChart"></canvas>
+                </div>
+            </div>
+
+            <!-- AI Recommendations -->
+            <div class="dashboard-card glass span-full">
+                <h3><i class="fa-solid fa-robot" style="color: var(--accent-color);"></i> AI Recommendations</h3>
+                <div class="recommendations-container" id="aiRecommendations">
+                    <!-- Populated by JS -->
+                </div>
+                <!-- Try custom prediction form -->
+                <div style="margin-top: 1.5rem; border-top: 1px solid var(--glass-border); padding-top: 1rem;">
+                    <h4>Quick Spoilage Test</h4>
+                    <form id="quickSpoilageForm"
+                        style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 0.5rem; align-items: flex-end;">
+                        <div>
+                            <label>Crop</label>
+                            <input type="text" id="qs-crop" value="Tomato" class="form-control"
+                                style="width: 120px; padding: 0.4rem;">
+                        </div>
+                        <div>
+                            <label>Temp (°C)</label>
+                            <input type="number" id="qs-temp" value="28" class="form-control"
+                                style="width: 100px; padding: 0.4rem;">
+                        </div>
+                        <div>
+                            <label>Humidity (%)</label>
+                            <input type="number" id="qs-hum" value="85" class="form-control"
+                                style="width: 100px; padding: 0.4rem;">
+                        </div>
+                        <div>
+                            <label>Days Stored</label>
+                            <input type="number" id="qs-days" value="5" class="form-control"
+                                style="width: 100px; padding: 0.4rem;">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="padding: 0.5rem 1rem;">Test ML</button>
+                    </form>
+                    <div id="qs-result" style="margin-top: 1rem; font-weight: bold; color: var(--primary-color);"></div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+
+</html>

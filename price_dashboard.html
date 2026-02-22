@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Forecast - AgroIntel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+    <script>
+        const token = localStorage.getItem('agrointel_token');
+        if (!token) {
+            window.location.href = '/login';
+        }
+    </script>
+</head>
+
+<body class="dashboard-body">
+
+    <!-- Sidebar -->
+    <aside class="sidebar glass">
+        <div class="sidebar-header">
+            <i class="fa-solid fa-leaf"></i> <span>AgroIntel</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="/dashboard"><i class="fa-solid fa-chart-pie"></i> Overview</a></li>
+            <li><a href="/spoilage-dashboard"><i class="fa-solid fa-temperature-half"></i> Spoilage ML</a></li>
+            <li class="active"><a href="/price-forecast-dashboard"><i class="fa-solid fa-money-bill-trend-up"></i> Price
+                    Forecast</a></li>
+            <li><a href="/soil-health-dashboard"><i class="fa-solid fa-seedling"></i> Soil Health</a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <button class="btn btn-outline" style="width:100%;" onclick="handleLogout()"><i
+                    class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="topbar glass">
+            <div>
+                <h2 style="margin: 0; color: var(--primary-color);">Market Price Forecast</h2>
+                <p style="margin: 0; color: var(--text-muted); font-size: 0.9rem;" id="userLocation">Loading location...
+                </p>
+            </div>
+            <div class="user-profile-group" style="display: flex; align-items: center; gap: 1.5rem;">
+                <div class="theme-toggle" onclick="toggleTheme()"
+                    style="cursor: pointer; font-size: 1.2rem; color: var(--text-muted);" title="Toggle Day/Night Mode">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </div>
+                <a href="/settings" class="user-profile"
+                    style="text-decoration: none; display: flex; align-items: center; gap: 0.5rem; cursor: pointer;"
+                    title="Settings">
+                    <img id="userProfilePic" src="" alt="Profile"
+                        style="display: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-color);">
+                    <i id="userProfileIcon" class="fa-solid fa-user-circle"
+                        style="font-size: 2rem; color: var(--primary-color);"></i>
+                </a>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card glass span-full" style="height: 500px;">
+                <h3>30-Day Price Forecast (Prophet Model)</h3>
+                <div style="position: relative; height: 400px; width: 100%;">
+                    <canvas id="priceForecastChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+
+</html>
